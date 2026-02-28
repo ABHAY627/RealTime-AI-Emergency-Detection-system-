@@ -9,15 +9,15 @@ from twilio.rest import Client
 import cloudinary
 import cloudinary.uploader
 
-# Read credentials from ENV (fallback to provided, but ENV is preferred)
-TWILIO_SID = os.getenv("TWILIO_SID", "${TWILIO_SID}")
-TWILIO_AUTH = os.getenv("TWILIO_AUTH", "${TWILIO_AUTH}")
-FROM_WHATSAPP = os.getenv("FROM_WHATSAPP", "whatsapp:+14155238886")
-TO_WHATSAPP = os.getenv("TO_WHATSAPP", "whatsapp:+919579700854")
+# Read credentials from ENV (required - no defaults for security)
+TWILIO_SID = os.getenv("TWILIO_SID")
+TWILIO_AUTH = os.getenv("TWILIO_AUTH")
+FROM_WHATSAPP = os.getenv("FROM_WHATSAPP")
+TO_WHATSAPP = os.getenv("TO_WHATSAPP")
 
-CLOUD_NAME = os.getenv("CLOUDINARY_CLOUD_NAME", "dagrwfwzp")
-CLOUD_KEY = os.getenv("CLOUDINARY_API_KEY", "${CLOUDINARY_API_KEY}")
-CLOUD_SECRET = os.getenv("CLOUDINARY_API_SECRET", "${CLOUDINARY_API_SECRET}")
+CLOUD_NAME = os.getenv("CLOUDINARY_CLOUD_NAME")
+CLOUD_KEY = os.getenv("CLOUDINARY_API_KEY")
+CLOUD_SECRET = os.getenv("CLOUDINARY_API_SECRET")
 
 # Configure Cloudinary once
 cloudinary.config(
